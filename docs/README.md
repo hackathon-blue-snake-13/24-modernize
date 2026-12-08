@@ -48,9 +48,10 @@ database, so it is not persisted between application runs.
 - Debits are allowed only when the current balance is at least the entered
   amount. An attempted debit above the balance is rejected without changing
   the balance.
-- Because amounts are not validated as positive, a negative credit decreases
-  the balance and a negative debit increases it. This is current program
-  behavior, not a safe student-account policy.
+- The application has no explicit sign validation. In the current GnuCOBOL
+  run, entering `-25.00` was treated as `25.00`: a negative credit increased
+  the balance and a negative debit decreased it. Confirm the intended policy
+  with stakeholders before carrying this behavior into the Node.js version.
 - Balances are held only in memory and reset to `1000.00` on a new run.
 
 ## Build and run
