@@ -1,0 +1,19 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run COBOL account system",
+			"type": "shell",
+			"command": "cobc -x src/cobol/main.cob src/cobol/operations.cob src/cobol/data.cob -o accountsystem && ./accountsystem",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Node.js accounting application",
+			"type": "shell",
+			"command": "node src/accounting/index.js",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

@@ -63,6 +63,30 @@ cobc -x src/cobol/main.cob src/cobol/operations.cob src/cobol/data.cob -o accoun
 ./accountsystem
 ```
 
+## Node.js application
+
+The equivalent menu application is in `src/accounting/index.js` and requires
+Node.js 18 or later. From the repository root:
+
+```sh
+cd src/accounting
+npm install
+npm start
+```
+
+Run `npm test` in the same directory for the automated checks, including unit
+tests mapped to the cases in [TESTPLAN.md](TESTPLAN.md). The tests use Node's
+built-in test runner and need no additional packages. Alternatively,
+select **Run Node.js accounting application** in VS Code's Run and Debug view;
+the menu opens in the integrated terminal.
+
+The Node.js version retains one in-memory balance, resets it on restart, and
+uses integer cents for arithmetic. As in the observed GnuCOBOL runtime, a sign
+on an entered amount is ignored. Unlike the legacy program, it explicitly
+rejects malformed amounts and credits that would exceed `999999.99` instead
+of allowing invalid input or balance overflow to silently corrupt the result.
+Review these input policies with stakeholders before replacing the legacy app.
+
 ## Sequence diagram
 
 ```mermaid
